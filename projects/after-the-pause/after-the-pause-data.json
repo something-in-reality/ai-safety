@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "version": "2026-11-26 draft 31",
+    "status": "Working scores. Positions are judgement calls, meant to be argued with.",
+    "axes": {
+      "x": {
+        "key": "t",
+        "label": "Time to implement",
+        "min": 1,
+        "max": 5,
+        "meaning": "1 = bites within days, 5 = bites after a year or more. Count from when the action starts to change what compute or labs can do, not from when it is announced.",
+        "phases": [
+          { "name": "Scramble", "hint": "Weeks", "from": 1 },
+          { "name": "Interim Pause", "hint": "Months", "from": 2 },
+          { "name": "Durable Pause", "hint": "Years", "from": 3.75 }
+        ],
+        "phaseNote": "Each action belongs to the phase that starts at or before its timing. The background blends from one phase to the next."
+      },
+      "y": {
+        "key": "e",
+        "label": "Effectiveness",
+        "min": 1,
+        "max": 5,
+        "meaning": "1 = barely constrains a determined actor, 5 = very hard to get around. High is at the top."
+      }
+    },
+    "flags": {
+      "cost": {
+        "0": "no mark",
+        "1": "! costly: disruption that builds pressure to end the pause",
+        "2": "!! very costly"
+      },
+      "innovation": "lightbulb: needs research or engineering that does not exist yet"
+    },
+    "legend": {
+      "innovation": "Needs R&D",
+      "cost": "Costly",
+      "note": "Complexity"
+    },
+    "outOfScope": "Evaluations (verifying a model has the properties claimed for it) are left off on purpose. The session leaves open what triggers or lifts the pause."
+  },
+
+  "categories": [
+    { "id": "offline", "name": "Decommission Compute", "colour": "maroon", "at": { "x": 14.5, "y": 19.5 } },
+    { "id": "physical", "name": "Compute Limits", "colour": "sky", "at": { "x": 69, "y": 26 } },
+    { "id": "training", "name": "Regulation", "colour": "pink", "at": { "x": 63.6, "y": 52 } },
+    { "id": "research", "name": "Research Limits", "colour": "peach", "at": { "x": 55.5, "y": 39 } },
+    { "id": "tracking", "name": "Tracking Compute", "colour": "blue", "at": { "x": 38.6, "y": 58.5 } },
+    { "id": "future", "name": "Supply Chain", "colour": "yellow", "at": { "x": 104.5, "y": 26 } },
+    { "id": "true", "name": "Compute Verification", "colour": "rosewater", "at": { "x": 96.5, "y": 13 } },
+    { "id": "proxy", "name": "Proxy Verification", "colour": "flamingo", "at": { "x": 77, "y": 39 } },
+    { "id": "people", "name": "People", "colour": "teal", "at": { "x": 30.6, "y": 45.5 } },
+    { "id": "transparency", "name": "Full Transparency", "colour": "lavender", "at": { "x": 47.5, "y": 26 } },
+    { "id": "ai", "name": "AI Monitoring", "colour": "sapphire", "at": { "x": 85.1, "y": 52 } },
+    { "id": "security", "name": "National Security", "colour": "mauve", "at": { "x": 22.5, "y": 32.5 } }
+  ],
+
+  "actions": [
+    { "id": "military-strike", "name": "Military strike", "category": "offline", "t": 1, "e": 4.75, "cost": 2, "innovation": false, "note": "Needs no consent. Only reaches sites someone has found." },
+    { "id": "full-shutdown", "name": "Full shutdown", "category": "offline", "t": 1.25, "e": 5, "cost": 2, "innovation": false, "note": "Possible in days. Stops useful work too, so it cannot last." },
+    { "id": "partial-power-down", "name": "Partial shutdown", "category": "offline", "t": 1.75, "e": 3.5, "cost": 1, "innovation": false, "note": "Clusters run at a fraction of normal load. Takes time to carry out." },
+    { "id": "chip-clawback", "name": "Chip clawback", "category": "offline", "t": 2.25, "e": 4, "cost": 1, "innovation": false, "note": "The state takes chips back from operators." },
+    { "id": "kill-switch", "name": "Kill switch", "category": "offline", "t": 3, "e": 3.5, "cost": 0, "innovation": true, "note": "Enforces a pause; does nothing while unused. Untested." },
+
+    { "id": "power-caps", "name": "Power", "category": "physical", "t": 2.25, "e": 3.25, "cost": 1, "innovation": false, "note": "Limit the electricity a site can draw. On-site generation gets around it." },
+    { "id": "network-limits", "name": "Network", "category": "physical", "t": 2, "e": 3, "cost": 0, "innovation": false, "note": "Cut or throttle the links between racks so they cannot train as one. Only limits training." },
+    { "id": "cluster-size-caps", "name": "Cluster size", "category": "physical", "t": 2.5, "e": 3.5, "cost": 1, "innovation": false, "note": "Holds only if someone checks the clusters stay split." },
+    { "id": "training-run-cap", "name": "FLOPs", "category": "physical", "t": 2.1, "e": 3.25, "cost": 0, "innovation": false, "note": "Limits how much one run may compute. A rule on paper until someone can measure the run." },
+
+    { "id": "self-regulation", "name": "Self-regulation", "category": "training", "t": 1.75, "e": 2, "cost": 0, "innovation": false, "note": "Labs set and report their own limits on training. Fast, and only as strong as their word." },
+    { "id": "industry-regulation", "name": "Industry", "category": "training", "t": 2, "e": 2.5, "cost": 0, "innovation": false, "note": "Labs agree shared limits on training and hold each other to them." },
+    { "id": "state-regulation", "name": "State", "category": "training", "t": 2.25, "e": 3, "cost": 0, "innovation": false, "note": "A state regulator sets and enforces limits on training within its borders." },
+    { "id": "federal-regulation", "name": "Federal", "category": "training", "t": 2.5, "e": 3.25, "cost": 0, "innovation": false, "note": "Each run is declared and approved by a national regulator before it starts." },
+    { "id": "international-regulation", "name": "International", "category": "training", "t": 4, "e": 3.75, "cost": 0, "innovation": false, "note": "Governments hold each other to the same training limits under a shared regime." },
+
+    { "id": "allocation-cap", "name": "Compute reallocation", "category": "research", "t": 1.5, "e": 2, "cost": 0, "innovation": false, "note": "Caps the share of compute spent on capabilities. Easy to adopt; the line between safety and capabilities work is fuzzy." },
+    { "id": "deployment-blocking", "name": "Internal model approval", "category": "research", "t": 2, "e": 2.75, "cost": 0, "innovation": false, "note": "A regulator can delay or block a lab using a new model internally. Needs the regulator first." },
+    { "id": "targeted-ban", "name": "Targeted research ban", "category": "research", "t": 2.5, "e": 3.25, "cost": 0, "innovation": true, "note": "Bans specific work such as AI improving AI. Hard to define and observe." },
+    { "id": "total-ban", "name": "Total research ban", "category": "research", "t": 3, "e": 3.75, "cost": 1, "innovation": false, "note": "All AI research stops. Has to cover compute, algorithms and data to hold." },
+
+    { "id": "registry", "name": "Chip registry", "category": "tracking", "t": 1.25, "e": 2.5, "cost": 0, "innovation": false, "note": "A declared record of every cluster and chip. Can start now; every other check depends on it." },
+    { "id": "location-verification", "name": "Location verification", "category": "tracking", "t": 2.5, "e": 3, "cost": 0, "innovation": true, "note": "Chips prove where they are. Says nothing about what they run." },
+    { "id": "tamper-proofing", "name": "Tamper-proofing", "category": "tracking", "t": 2, "e": 2.75, "cost": 0, "innovation": false, "note": "Hardware that shows if it was opened or altered. Prototypes only." },
+
+    { "id": "export-controls", "name": "Export controls", "category": "future", "t": 4, "e": 2.5, "cost": 0, "innovation": false, "note": "Exist today and leak. No effect on installed chips." },
+    { "id": "build-out-freeze", "name": "Build-out freeze", "category": "future", "t": 4.25, "e": 3.25, "cost": 2, "innovation": false, "note": "No new data centres. Can be ordered today but changes little for years." },
+    { "id": "halt-chip-production", "name": "Halt production", "category": "future", "t": 4.75, "e": 3.75, "cost": 2, "innovation": false, "note": "Caps future compute. Does nothing about chips already installed." },
+    { "id": "inference-only-chips", "name": "Inference-only chips", "category": "future", "t": 5, "e": 4, "cost": 0, "innovation": true, "note": "New chips that cannot train. Not costly if everyone agrees." },
+
+    { "id": "network-monitoring", "name": "Network monitoring", "category": "true", "t": 3.75, "e": 3.75, "cost": 0, "innovation": true, "note": "Taps on a data centre's network links show what moves between its chips." },
+    { "id": "non-training-work", "name": "Proof of non-training work", "category": "true", "t": 3.75, "e": 4, "cost": 0, "innovation": true, "note": "Chips show continuously that they are idle or doing permitted work, so none are free to train." },
+    { "id": "recomputation", "name": "Proof of weights and inference", "category": "true", "t": 3.75, "e": 4.5, "cost": 0, "innovation": true, "note": "Record traffic, then rerun samples elsewhere to check they match." },
+    { "id": "zk-proofs", "name": "Cryptographic proof", "category": "true", "t": 4.25, "e": 5, "cost": 0, "innovation": true, "note": "Cryptographic proof of what was run, revealing nothing else. Very expensive today." },
+    { "id": "on-chip", "name": "On-chip verification", "category": "true", "t": 5, "e": 4.75, "cost": 0, "innovation": true, "note": "The chip itself certifies what it ran. Strongest in principle; today's versions are not trusted." },
+
+    { "id": "satellites", "name": "Satellites", "category": "proxy", "t": 1, "e": 1.75, "cost": 0, "innovation": false, "note": "Available today. Shows whether a known site is running, nothing more." },
+    { "id": "dc-power", "name": "Data centre power", "category": "proxy", "t": 3.25, "e": 3.5, "cost": 0, "innovation": true, "note": "Metering at the site. Coarse: shows load, not purpose." },
+    { "id": "telemetry", "name": "Telemetry", "category": "proxy", "t": 3, "e": 3, "cost": 0, "innovation": true, "note": "Usage counters the hardware reports. Needs software work and can be spoofed." },
+    { "id": "node-power", "name": "GPU power", "category": "proxy", "t": 3.5, "e": 3.75, "cost": 0, "innovation": true, "note": "Sensors on each node. Many more to install than site meters." },
+
+    { "id": "researcher-interviews", "name": "Researcher interviews", "category": "people", "t": 1.5, "e": 2.75, "cost": 0, "innovation": false, "note": "Can start immediately. Only needs policy and access." },
+    { "id": "whistleblowing", "name": "Whistleblowing", "category": "people", "t": 1.25, "e": 2.5, "cost": 0, "innovation": false, "note": "Can start immediately. Reports are sporadic and hard to confirm." },
+    { "id": "third-party-inspections", "name": "Third-party inspections", "category": "people", "t": 2, "e": 3.5, "cost": 0, "innovation": false, "note": "Outside teams on site. Takes longer to arrange than interviews." },
+    { "id": "embedded-evaluators", "name": "Embedded evaluators", "category": "people", "t": 2.25, "e": 3.25, "cost": 0, "innovation": false, "note": "Outside assessors working inside the lab. Takes time to place." },
+
+    { "id": "financial-transparency", "name": "Financial", "category": "transparency", "t": 2, "e": 3, "cost": 0, "innovation": false, "note": "The government can see the lab's records: who was served, what was spent." },
+    { "id": "research-transparency", "name": "Research", "category": "transparency", "t": 2.25, "e": 3.5, "cost": 0, "innovation": false, "note": "Labs must reveal what they are working on." },
+    { "id": "compute-transparency", "name": "Compute", "category": "transparency", "t": 2.5, "e": 3.5, "cost": 0, "innovation": false, "note": "A record of what each job on the compute was for." },
+    { "id": "model-transparency", "name": "Model", "category": "transparency", "t": 3, "e": 4, "cost": 0, "innovation": false, "note": "Authorised access to the models themselves." },
+
+    { "id": "internal-ai-monitoring", "name": "Internal AI", "category": "ai", "t": 2.5, "e": 2.5, "cost": 0, "innovation": false, "note": "The lab's own AI watches its own compute. Outsiders cannot check it." },
+    { "id": "external-ai-monitoring", "name": "Mutually trusted AI", "category": "ai", "t": 3, "e": 3.25, "cost": 0, "innovation": true, "note": "A trusted AI scans a lab's results at scale without leaking its secrets." },
+
+    { "id": "espionage", "name": "Espionage", "category": "security", "t": 1, "e": 3, "cost": 0, "innovation": false, "note": "Already running. Findings cannot be shown as proof." },
+    { "id": "nationalisation", "name": "Lab nationalisation", "category": "security", "t": 1.75, "e": 2.75, "cost": 2, "innovation": false, "note": "The state takes control of the labs." },
+    { "id": "sl5", "name": "Security hardening", "category": "security", "t": 3, "e": 3.75, "cost": 0, "innovation": false, "note": "Security strong enough to stop theft of weights by a state." }
+  ]
+}

@@ -1,0 +1,4 @@
+.DS_Store
+.direnv/
+result
+scheduled_tasks.lock
